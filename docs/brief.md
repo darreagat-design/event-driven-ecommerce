@@ -19,11 +19,12 @@
 
 ```mermaid
 flowchart LR
-  C[Cliente] --> O[order-service\nHTTP Producer + SQLite]
-  O --> X[(RabbitMQ\nExchange: orders.events)]
-  X --> N[notification-service\nConsumer]
-  X --> A[analytics-service\nConsumer]
-  A --> BI[BI / Reporting\nConceptual]
+    Cliente -->|POST /orders| OrderService
+    OrderService -->|Guarda en SQLite| SQLiteDB[(SQLite DB)]
+    OrderService -->|Publishes order.created| RabbitMQ[(RabbitMQ Exchange)]
+    RabbitMQ -->|order.created| NotificationService
+    RabbitMQ -->|order.created| AnalyticsService
+    AnalyticsService -->|Datos agregados| BI[(BI / Reporting)]
 ```
 
 ## A2. Gobierno TI
