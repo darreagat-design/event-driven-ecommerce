@@ -53,8 +53,8 @@ docker compose logs -f notification-service analytics-service
 
 ## Evidencia
 
-- Video (Google Drive): `<PEGAR_LINK_AQUI>`
-- Repositorio GitHub: `<PEGAR_LINK_AQUI>`
+- Video (Google Drive): `https://drive.google.com/file/d/1I7QIsFbDaso-f1GmvstkJqUUvJsIyMXU/view?usp=sharing`
+- Repositorio GitHub: `https://github.com/darreagat-design/event-driven-ecommerce.git`
 
 ## Documentación
 
