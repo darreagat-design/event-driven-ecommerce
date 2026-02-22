@@ -1,0 +1,50 @@
+﻿services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  order-service:
+    build:
+      context: ./services/order-service
+    container_name: order-service
+    environment:
+      PORT: "8080"
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      EXCHANGE_NAME: orders.events
+      DB_PATH: /data/orders.db
+    depends_on:
+      - rabbitmq
+    ports:
+      - "8080:8080"
+    volumes:
+      - orders_data:/data
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+    container_name: notification-service
+    environment:
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      EXCHANGE_NAME: orders.events
+      QUEUE_NAME: notification.queue
+      ROUTING_KEY: order.created
+    depends_on:
+      - rabbitmq
+
+  analytics-service:
+    build:
+      context: ./services/analytics-service
+    container_name: analytics-service
+    environment:
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      EXCHANGE_NAME: orders.events
+      QUEUE_NAME: analytics.queue
+      ROUTING_KEY: order.created
+    depends_on:
+      - rabbitmq
+
+volumes:
+  orders_data:
